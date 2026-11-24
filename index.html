@@ -25,11 +25,6 @@
                 </span>
                 <span>Rivisi<span class="blue-text">Archi</span></span>
             </a>
-
-            <span class="header-label">
-                <span class="status-dot"></span>
-                LECTURE SPACE
-            </span>
         </header>
 
         <section class="intro">
@@ -71,18 +66,22 @@
                     <button class="session-link" type="button" data-session-target="summary" aria-pressed="false">
                         <span class="session-icon">PDF</span>
                         <span class="session-info">
-                            <strong>Course Summary</strong>
+                            <strong> Summary</strong>
                             <small>Revision document</small>
                         </span>
                         <span class="session-arrow">↗</span>
                     </button>
+                    <button class="session-link" type="button" data-session-target="assembly" aria-pressed="false">
+                        <span class="session-icon">ASM</span>
+                        <span class="session-info">
+                            <strong>Assembly Code</strong>
+                            <small>exercises & solutions</small>
+                        </span>
+                        <span class="session-arrow">↗</span>
+                    </button>
+
 
                 </nav>
-
-                <p class="sidebar-note">
-                    <span class="blue-dot"></span>
-                    Learn at your own pace.
-                </p>
             </aside>
 
             <!-- Session Content -->
@@ -130,11 +129,6 @@
                             </div>
 
                             <div class="video-footer">
-                                <span>
-                                    <span class="blue-dot"></span>
-                                    Lecture recording
-                                </span>
-
                                 <button id="fullscreenBtn" class="fullscreen-btn" type="button">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                         <path d="M8 3H5a2 2 0 0 0-2 2v3
@@ -294,11 +288,6 @@
                         </div>
 
                         <div class="video-footer">
-                            <span>
-                                <span class="blue-dot"></span>
-                                Lecture recording
-                            </span>
-
                             <button id="fullscreenBtn2" class="fullscreen-btn" type="button">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                     <path d="M8 3H5a2 2 0 0 0-2 2v3
@@ -388,13 +377,13 @@
 
                     </section>
                 </section>
-                </section>
+
 
                 <!-- COURSE SUMMARY -->
                 <section class="session-panel" id="summary" hidden>
                     <div class="section-heading">
                         <div>
-                            <p class="eyebrow">REVISION · COURSE SUMMARY</p>
+                            <p class="eyebrow">REVISION ·SUMMARY</p>
                             <h2>Computer Architecture Summary</h2>
                         </div>
                         <span class="live-badge">PDF Document</span>
@@ -403,6 +392,407 @@
                     <div class="video-card">
                         <iframe src="./files/Course-Summary.pdf" title="Computer Architecture Course Summary"
                             width="100%" height="750" style="border: none; display: block;"></iframe>
+                    </div>
+                </section>
+
+                <!--Assembly---->
+                <section class="session-panel hidden" id="assembly">
+                    <div class="intro">
+                        <h2>Assembly Code</h2>
+                    </div>
+                    <div class="assembly-exercises">
+                        <h3>Exercises</h3>
+
+                        <article class="exercise-card">
+                            <div class="exercise-header">
+                                <span class="exercise-number">Exercise 01</span>
+                            </div>
+
+                            <h4>Exercise Statement</h4>
+
+                            <p class="exercise-statement" dir="rtl" lang="ar">
+                                لدينا برنامج بلغة C نقوم بتحويله إلى emu8086 assembly
+                            </p>
+
+                            <h4>Code C</h4>
+
+                            <pre class="source-code"><code class="language-c">
+#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 10;
+    int b = 5;
+    int sum;
+
+    sum = a + b;
+
+    printf("la somme est : %d", sum);
+
+    return 0;
+}
+</code></pre>
+
+
+                            <button class="solution-toggle" type="button">
+                                Show Solution
+                            </button>
+
+                            <div class="solution-content" hidden>
+                                <h4>Solution</h4>
+
+                                <pre><code class="language-nasm">
+                                
+org 0x100
+
+section .data
+    a   db 10
+    b   db 5
+    sum dw 0
+    msg db "la somme est : ", '$'
+
+section .text
+    mov ax, [sum]
+    mov ax, [a]
+    add ax, [b]
+    mov ah, 0
+
+    push ax
+
+    mov ah, 09h
+    mov dx, msg
+    int 21h
+
+    mov dx, 0000
+    pop ax
+    mov cx, 10
+    div cx
+
+    push dx
+
+    mov ah, 02h
+    mov dx, ax
+    add dx, 30h
+    int 21h
+
+    mov ah, 02h
+    pop dx
+    add dx, 30h
+    int 21h
+
+    ret 
+</code></pre>
+
+                                <button class="copy-code" type="button">Copy Code</button>
+                            </div>
+
+
+                        </article>
+
+                        <article class="exercise-card">
+                            <div class="exercise-header">
+                                <span class="exercise-number">Exercise 02</span>
+                            </div>
+
+                            <h4>Exercise Statement</h4>
+
+                            <p class="exercise-statement" dir="rtl" lang="ar">
+                                لدينا برنامج بلغة C نقوم بتحويله إلى emu8086 assembly
+                            </p>
+
+                            <h4>Code C</h4>
+
+                            <pre class="source-code"><code class="language-c">
+int main() {
+    int a = 25;
+    int b = 18;
+
+    if (a > b) {
+        printf("A is greater");
+    } else {
+        printf("B is greater or equal");
+    }
+
+    return 0;
+}
+</code></pre>
+
+                            <button class="solution-toggle" type="button">
+                                Show Solution
+                            </button>
+
+                            <div class="solution-content" hidden>
+                                <h4>Solution</h4>
+
+                                <pre><code class="language-nasm">
+org 0x100
+
+section.data
+    a dw 25
+    b dw 18
+
+    message1 db 'A is greater' '$'
+    message2 db 'B is greater or equal' '$'
+
+section.text
+    start:
+        mov ax, [a]
+        mov bx, [b]
+        cmp ax, bx
+
+        jg message1
+        jle message2
+
+    message2:
+        mov ah, 09h
+        mov dx, message2
+        int 21h
+
+        jmp finish
+
+    message1:
+        mov ah, 09h
+        mov dx, message1
+        int 21h
+
+    finish:
+        ret
+                         </code></pre>
+
+                                <button class="copy-code" type="button">Copy Code</button>
+                            </div>
+                        </article>
+                        <article class="exercise-card">
+                            <div class="exercise-header">
+                                <span class="exercise-number">Exercise 03</span>
+
+                            </div>
+
+                            <h4>Exercise Statement</h4>
+
+                            <div class="exercise-statement" dir="rtl" lang="ar">
+                                <p>اكتب برنامج emu8086 لحساب مجموع الأعداد الطبيعية من 1 إلى 10، ويضعها في متغير
+                                    اسمه
+                                    Sum ذو حجم 2 byte.</p>
+                                <p>اكتب البرنامج بطريقتين: طريقة عادية وطريقة loop.</p>
+                            </div>
+                            <button class="solution-toggle" type="button">
+                                Show Solution
+                            </button>
+
+                            <div class="solution-content" hidden>
+                                <h4>Solution — Using LOOP</h4>
+
+                                <pre><code class="language-nasm"> 
+org 0x100
+
+section.data
+    sum dw 0
+
+    message db 'la somme est : ' '$'
+
+section.text
+    start:
+        mov ax, 0
+        mov bx, 1
+
+    somme:
+        add ax, bx
+        inc bx
+        cmp bx, 10
+        jle somme
+
+        mov [sum], ax
+
+        push ax
+
+        mov ah, 09h
+        mov ax, message
+        int 21h
+
+        mov dx, 0000h
+        pop ax
+
+        mov cx, 10
+        div cx
+
+        push dx
+
+        mov ah, 02h
+        mov dl, al
+        add dl, 30h
+        int 21h
+
+        mov ah, 02h
+        pop dx
+        add dl, 30h
+        int 21h
+
+        ret
+
+           </code></pre>
+
+                                <button class="copy-code" type="button">Copy Code</button>
+                            </div>
+                        </article>
+
+                        <article class="exercise-card">
+                            <div class="exercise-header">
+                                <span class="exercise-number">Exercise 04</span>
+                            </div>
+
+                            <h4>Exercise Statement</h4>
+
+                            <div class="exercise-statement" dir="rtl" lang="ar">
+                                <p>عرّف مصفوفة مكونة من:</p>
+
+                                <div class="array-values" dir="ltr">
+                                    [ <span>12,</span>
+                                    <span>45,</span>
+                                    <span>23,</span>
+                                    <span>67,</span>
+                                    <span>9,</span>
+                                    <span>34,</span>
+                                    <span>81,</span>
+                                    <span>15,</span> ]
+                                </div>
+
+                                <ul>
+                                    <p>أوجد أكبر عدد في المصفوفة (Array).
+                                    <p> المرور على المصفوفة يكون باستخدام indexed addressing.</p>
+                                    قم بتخزين أكبر قيمة في متغير إسمه Max.</p>
+                                </ul>
+                            </div>
+
+                            <button class="solution-toggle" type="button">
+                                Show Solution
+                            </button>
+
+                            <div class="solution-content" hidden>
+                                <h4>Solution</h4>
+
+                                <pre><code class="language-nasm">
+org 0x100
+
+section.data
+    array db 12, 45, 23, 67, 9, 34, 81, 15
+    max db 0
+
+section.text
+    start:
+        mov si, 0
+        mov al, [array+si]
+
+        inc si
+        mov cx, 7
+
+    next:
+        mov bl, [array+si]
+
+        cmp al, bl
+        jg skip
+
+        mov al, bl
+
+    skip:
+        inc si
+        loop next
+
+        mov [max], al
+
+        mov ah, 00
+        mov cx, 10
+        mov dx, 0
+        div cx
+
+        push dx
+
+        mov ah, 02h
+        mov dx, ax
+        add dx, 30h
+        int 21h
+
+        mov ah, 02h
+        pop dx
+        add dx, 30h
+        int 21h
+
+        ret
+        </code></pre>
+                                <button class="copy-code" type="button">Copy Code</button>
+                            </div>
+                        </article>
+
+                        <article class="exercise-card">
+                            <div class="exercise-header">
+                                <span class="exercise-number">Exercise 05</span>
+                            </div>
+
+                            <h4>Exercise Statement</h4>
+
+                            <div class="exercise-statement" dir="rtl" lang="ar">
+                                <p>أكتب برنامج emu8086 يطلب من المستخدم إدخال string يتكون من 10 حروف فقط.
+                                    المطلوب:
+                                <ol>
+                                    <li> حساب عدد الحروف majuscule (A - Z).</li>
+                                    <li> حساب عدد الحروف minuscule (a - z).</li>
+                                    <li> عرض النتيجة علىا écran.</li>
+                                    -استعمل read fonction لقراءة الحروف من المستخدم.<br>
+                                    -بداية التخزين تكون من العنوان 1000h.<br>
+                                    -للوصول إلى القيم نستعمل indexed addressing
+                                </ol>
+                                </p>
+                            </div>
+
+                            <button class="solution-toggle" type="button">
+                                Show Solution
+                            </button>
+
+                            <div class="solution-content" hidden>
+                                <h4>Solution</h4>
+
+                                <pre><code class="language-nasm" dir="ltr">
+                         Not Available yet!
+                                   </code></pre>
+
+                                <button class="copy-code" type="button">Copy Code</button>
+                            </div>
+                        </article>
+
+                        <article class="exercise-card">
+                            <div class="exercise-header">
+                                <span class="exercise-number">Exercise 06</span>
+                            </div>
+
+                            <h4>Exercise Statement</h4>
+
+                            <div class="exercise-statement" dir="rtl" lang="ar">
+                                <p>
+                                    أكتب برنامج emu8086 يطلب من المستخدم إدخال عددين صحيحين.
+                                    المطلوب:
+                                    <br>1/ حساب المجموع.
+                                    <br>2/ حساب الفرق.
+                                    <br>3/ حساب الضرب.
+                                    <br>4/ حساب القسمة (حاصل و الباقي).
+                                    <br>عرض الحل على écran.
+                                    <br>
+                                    الفكرة هي إستعمال ASCII.
+                                </p>
+                            </div>
+
+                            <button class="solution-toggle" type="button">
+                                Show Solution
+                            </button>
+
+                            <div class="solution-content" hidden>
+                                <h4>Solution</h4>
+
+                                <pre><code class="language-nasm" dir="ltr">
+                                Not Available yet!
+                                   </code></pre>
+
+                                <button class="copy-code" type="button">Copy Code</button>
+                            </div>
+                        </article>
                     </div>
                 </section>
 
@@ -417,6 +807,7 @@
         <p class="signature"> &copy; 2026 K.Fz</p>
 
         <script src="script.js"></script>
+
 
     </div>
 </body>

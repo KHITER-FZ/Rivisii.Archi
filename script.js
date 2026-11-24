@@ -1,29 +1,27 @@
 /* ---------- Session navigation ---------- */
 
+
 const sessionLinks = document.querySelectorAll(".session-link");
 const sessionPanels = document.querySelectorAll(".session-panel");
 
 sessionLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    const targetId = link.dataset.sessionTarget;
+    link.addEventListener("click", () => {
+        const targetId = link.dataset.sessionTarget;
 
-    // Activate the selected session button
-    sessionLinks.forEach((item) => {
-      const isActive = item === link;
+        sessionLinks.forEach((item) => {
+            const isActive = item === link;
+            item.classList.toggle("active", isActive);
+            item.setAttribute("aria-pressed", String(isActive));
+        });
 
-      item.classList.toggle("active", isActive);
-      item.setAttribute("aria-pressed", String(isActive));
+        sessionPanels.forEach((panel) => {
+            const isActive = panel.id === targetId;
+            panel.hidden = !isActive;
+            panel.classList.toggle("active", isActive);
+        });
     });
-
-    // Show the selected session and hide the others
-    sessionPanels.forEach((panel) => {
-      const isActive = panel.id === targetId;
-
-      panel.hidden = !isActive;
-      panel.classList.toggle("active", isActive);
-    });
-  });
 });
+
 
 /* ---------- Session 01 video controls ---------- */
 
@@ -129,8 +127,6 @@ if (fullscreenBtn && video) {
                </svg> Full screen`;
   });
 
-  /* ---------- Session 02 video controls ---------- */
-
   /* ---------- Session 02 video controls and topics ---------- */
 
   const video2 = document.querySelector(
@@ -226,4 +222,37 @@ if (fullscreenBtn && video) {
       }
     });
   }
+
+  /* Assembly Practice: Show/Hide Solution */
+
+  document.querySelectorAll(".solution-toggle").forEach((button) => {
+    button.addEventListener("click", () => {
+      const solution = button.nextElementSibling;
+      const isHidden = solution.hidden;
+
+      solution.hidden = !isHidden;
+      button.textContent = isHidden ? "Hide Solution" : "Show Solution";
+    });
+  });
+
+  /* Assembly Practice: Copy Code */
+
+  document.querySelectorAll(".copy-code").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const solution = button.closest(".solution-content");
+      const code = solution.querySelector("pre code").textContent;
+
+      try {
+        await navigator.clipboard.writeText(code);
+
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+          button.textContent = "Copy Code";
+        }, 1500);
+      } catch (error) {
+        button.textContent = "Copy failed";
+      }
+    });
+  });
 }
