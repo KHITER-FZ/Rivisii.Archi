@@ -223,6 +223,104 @@ if (fullscreenBtn && video) {
     });
   }
 
+/* ---------- Test Correction video and topics ---------- */
+
+const videoTC = document.querySelector(
+    '#testCorrection wistia-player[media-id="sn2vzosp11"]'
+);
+
+const noteItemsTC = document.querySelectorAll(
+    "#testCorrection .note-item"
+);
+
+let playerTCReady = false;
+
+if (videoTC) {
+    videoTC.addEventListener("api-ready", () => {
+        playerTCReady = true;
+    });
+
+    videoTC.addEventListener("time-update", () => {
+        if (!playerTCReady) return;
+
+        const currentTime = videoTC.currentTime;
+        let activeItem = null;
+        let latestTime = -1;
+
+        noteItemsTC.forEach((item) => {
+            const time = Number(item.dataset.time);
+
+            if (time <= currentTime && time >= latestTime) {
+                latestTime = time;
+                activeItem = item;
+            }
+        });
+
+        noteItemsTC.forEach((item) => {
+            item.classList.toggle("active", item === activeItem);
+        });
+    });
+}
+
+noteItemsTC.forEach((item) => {
+    item.addEventListener("click", async () => {
+        if (!playerTCReady || !videoTC) {
+            console.warn("Test Correction player is not ready yet.");
+            return;
+        }
+
+        const time = Number(item.dataset.time);
+
+        if (!Number.isFinite(time) || time < 0) return;
+
+        try {
+            videoTC.currentTime = time;
+            await videoTC.play();
+        } catch (error) {
+            console.error("Could not play the selected topic:", error);
+        }
+    });
+});
+
+
+/* ---------- Test Correction video controls ---------- */
+
+const back5_tc = document.getElementById("back5_tc");
+const forward5_tc = document.getElementById("forward5_tc");
+const fullscreenBtn_tc = document.getElementById("fullscreenBtn_tc");
+
+if (back5_tc) {
+    back5_tc.addEventListener("click", () => {
+        if (!playerTCReady) return;
+
+        videoTC.currentTime = Math.max(0, videoTC.currentTime - 5);
+    });
+}
+
+if (forward5_tc) {
+    forward5_tc.addEventListener("click", () => {
+        if (!playerTCReady) return;
+
+        videoTC.currentTime = videoTC.currentTime + 5;
+    });
+}
+
+if (fullscreenBtn_tc && videoTC) {
+    fullscreenBtn_tc.addEventListener("click", async () => {
+        try {
+            if (document.fullscreenElement) {
+                await document.exitFullscreen();
+            } else if (videoTC.requestFullscreen) {
+                await videoTC.requestFullscreen();
+            }
+        } catch (error) {
+            console.error("Fullscreen error:", error);
+        }
+    });
+}
+
+
+
   /* Assembly Practice: Show/Hide Solution */
 
   document.querySelectorAll(".solution-toggle").forEach((button) => {

@@ -63,6 +63,19 @@
                         <span class="session-arrow">↗</span>
                     </button>
 
+                    
+<button class="session-link" type="button" data-session-target="testCorrection"
+    aria-pressed="false">
+    <span class="session-icon">03</span>
+    <span class="session-info">
+        <strong>Test Correction</strong>
+        <small>Test correction recording</small>
+    </span>
+    <span class="session-arrow">↗</span>
+</button>
+
+
+
                     <button class="session-link" type="button" data-session-target="summary" aria-pressed="false">
                         <span class="session-icon">PDF</span>
                         <span class="session-info">
@@ -80,7 +93,7 @@
                         <span class="session-arrow">↗</span>
                     </button>
 
-
+                    
                 </nav>
             </aside>
 
@@ -396,7 +409,7 @@
                 </section>
 
                 <!--Assembly---->
-                 <section class="session-panel" id="assembly" hidden>
+                <section class="session-panel" id="assembly" hidden>
                     <div class="intro">
                         <h2>Assembly Code</h2>
                     </div>
@@ -735,7 +748,7 @@ section.text
                                 <ol>
                                     <li> حساب عدد الحروف majuscule (A - Z).</li>
                                     <li> حساب عدد الحروف minuscule (a - z).</li>
-                                    <li> عرض النتيجة علىا écran.</li>
+                                    <li> اعرض النتيجة علىécran.</li>
                                     -استعمل read fonction لقراءة الحروف من المستخدم.<br>
                                     -بداية التخزين تكون من العنوان 1000h.<br>
                                     -للوصول إلى القيم نستعمل indexed addressing
@@ -751,8 +764,8 @@ section.text
                                 <h4>Solution</h4>
 
                                 <pre><code class="language-nasm" dir="ltr">
-                         Not Available yet!
-                                   </code></pre>
+                                   NOt available yet !
+                                </code></pre>
 
                                 <button class="copy-code" type="button">Copy Code</button>
                             </div>
@@ -787,7 +800,7 @@ section.text
                                 <h4>Solution</h4>
 
                                 <pre><code class="language-nasm" dir="ltr">
-                                Not Available yet!
+                                  Not available yet!
                                    </code></pre>
 
                                 <button class="copy-code" type="button">Copy Code</button>
@@ -795,6 +808,105 @@ section.text
                         </article>
                     </div>
                 </section>
+
+                <section class="session-panel" id="testCorrection" hidden>
+                    <h2>Test Correction</h2>
+                    
+
+                    <script src="https://fast.wistia.com/player.js" async></script>
+                    <script src="https://fast.wistia.com/embed/sn2vzosp11.js" async type="module"></script>
+
+                    <style>
+                        wistia-player[media-id='sn2vzosp11']:not(:defined) {
+                            background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/sn2vzosp11/swatch');
+                            display: block;
+                            filter: blur(5px);
+                            padding-top: 57.08%;
+                        }
+
+                        wistia-player[media-id='sn2vzosp11'] {
+                            display: block;
+                            width: 100%;
+                        }
+                    </style>
+
+                    <wistia-player media-id="sn2vzosp11" aspect="1.7518248175182483">
+                    </wistia-player>
+
+<div class="video-shortcuts">
+    <button id="back5_tc" type="button" title="Back 5 seconds">
+        −5s
+    </button>
+
+    <span>Quick seek</span>
+
+    <button id="forward5_tc" type="button" title="Forward 5 seconds">
+        +5s
+    </button>
+</div>
+
+<div class="video-footer">
+    <button id="fullscreenBtn_tc" class="fullscreen-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3
+                     M16 3h3a2 2 0 0 1 2 2v3
+                     M21 16v3a2 2 0 0 1-2 2h-3
+                     M3 16v3a2 2 0 0 0 2 2h3" />
+        </svg>
+        Full screen
+    </button>
+</div>
+
+                     
+<section class="notes-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Correction TIMELINE</p>
+            <h2>Correction Chapters</h2>
+        </div>
+        <span class="notes-count">02 POINTS</span>
+    </div>
+
+    <p class="notes-description">
+        Click on any timestamp to jump to that moment in the recording.
+    </p>
+
+    <div class="notes-list">
+
+        <button class="note-item" data-time="0">
+            <span class="note-number">01</span>
+            <span class="note-content">
+                <strong> Test Correction G5</strong>
+            </span>
+            <span class="timestamp">00:00</span>
+            <span class="play-arrow">↗</span>
+        </button>
+
+        <button class="note-item" data-time="1205">
+            <span class="note-number">02</span>
+            <span class="note-content">
+                <strong>Test Correction G6</strong>
+            </span>
+            <span class="timestamp">20:05</span>
+            <span class="play-arrow">↗</span>
+        </button>
+
+    </div>
+
+    <p class="hint">
+        <span>✦</span>
+        Your notes, perfectly synchronized with the test correction.
+    </p>
+
+</section>
+
+
+   
+
+                </section>
+
 
             </div>
         </main>
